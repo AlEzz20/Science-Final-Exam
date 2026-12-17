@@ -68,7 +68,7 @@ const $=s=>document.querySelector(s),sh=a=>{a=a.slice();for(let i=a.length-1;i>0
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const ls={g(k,d){try{return JSON.parse(localStorage.getItem("ez2_"+k))??d}catch(e){return d}},s(k,v){try{localStorage.setItem("ez2_"+k,JSON.stringify(v))}catch(e){}}};
 let CL=ls.g("cl",CL0),QS=ls.g("qs",QS0),LOG=ls.g("log",[]),P=ls.g("p",null),MST=ls.g("mst",{}),WR=ls.g("wr",{}),SND=ls.g("snd",true),TU=false,SEL={},Z=null;
-let SET=Object.assign({school:"Al-Ezz International Schools",teacher:"Ms Jasra Mohammed Fazeer",principal:"Ms Effat Khayat",pin:"1234",sl:"",ml:""},ls.g("set",{}));
+let SET=Object.assign({school:"Al-Ezz International Schools",teacher:"Ms Jasra Fazeer",principal:"Miss Effat Khayat",coordinator:"Ms Rasha Abdelmonem",pin:"1234",sl:"",ml:""},ls.g("set",{}));
 const T={life:{n:"Life Cycles",e:"🐛",c:"#2bb673"},space:{n:"Earth & Space",e:"🪐",c:"#ff9f1c"},weather:{n:"Weather & Seasons",e:"🌦️",c:"#1fa2c9"},habitat:{n:"Habitats",e:"🌴",c:"#2bb673"},earthp:{n:"Earth Processes",e:"🌋",c:"#ef476f"},mix:{n:"Champion Cup",e:"🏆",c:"#7b61ff"}};
 const app=(h,k)=>{$("#app").innerHTML=h;if(!k)scrollTo(0,0)};
 const slogo=()=>SET.sl||SCHOOL_LOGO,mlogo=()=>SET.ml||MINISTRY_LOGO;
@@ -135,8 +135,11 @@ ${im(slogo(),78)}${im(mlogo(),934)}<text x="561" y="92" font-size="30" font-weig
 <text x="561" y="336" font-size="22" fill="#555">This certificate is proudly awarded to</text>
 <text x="561" y="404" font-size="${fs}" font-weight="bold" fill="#14275e"${tl}>${esc(o.n)}</text><line x1="211" x2="911" y1="422" y2="422" stroke="url(#gd)" stroke-width="4"/>
 <text x="561" y="468" font-size="24" fill="#222">Grade ${o.g} - Class ${esc(o.c)} · for outstanding performance in</text><text x="561" y="508" font-size="28" font-weight="bold" fill="#222">Science: ${wn}</text>
-<text x="250" y="654" font-size="25" font-weight="bold" fill="#14275e">${esc(s.teacher)}</text><text x="250" y="684" font-size="18" fill="#666">Science Teacher</text>
-<text x="872" y="654" font-size="25" font-weight="bold" fill="#14275e">${esc(s.principal)}</text><text x="872" y="684" font-size="18" fill="#666">Principal</text><text x="561" y="700" font-size="20" fill="#777">${d}</text></svg>`}
+<text x="561" y="566" font-size="20" fill="#777">${d}</text>
+<line x1="85" x2="345" y1="624" y2="624" stroke="#14275e" stroke-width="1.5"/><line x1="431" x2="691" y1="624" y2="624" stroke="#14275e" stroke-width="1.5"/><line x1="777" x2="1037" y1="624" y2="624" stroke="#14275e" stroke-width="1.5"/>
+<text x="215" y="616" font-size="22" font-weight="bold" fill="#14275e">${esc(s.teacher)}</text><text x="215" y="652" font-size="18" fill="#666">Science Teacher</text>
+<text x="561" y="616" font-size="22" font-weight="bold" fill="#14275e">${esc(s.principal)}</text><text x="561" y="652" font-size="18" fill="#666">Principal</text>
+<text x="907" y="616" font-size="22" font-weight="bold" fill="#14275e">${esc(s.coordinator)}</text><text x="907" y="652" font-size="18" fill="#666">Academic Coordinator</text></svg>`}
 function res(a){const o={n:P.n,g:P.g,c:P.c,w:a.w,pct:a.pct,type:a.type||ty(a.pct)};window.CO=o;
 app(`<div class=card><div class=row><button onclick="pr([CO])">🖨️ Print / Save PDF</button><button onclick="png()" style="background:var(--sky)">🖼️ Save as image</button><button onclick="go('home')">Back</button></div><div id=cv>${cert(o)}</div></div>`)}
 function pr(l){$("#pp").innerHTML=l.map(o=>`<div class=pg>${cert(o)}</div>`).join("");setTimeout(()=>print(),150)}
@@ -148,7 +151,7 @@ function rd(f,cb){const r=new FileReader();r.onload=()=>cb(r.result);r.readAsTex
 function impC(f){rd(f,t=>{const l=csv(t).filter(r=>!/grade/i.test(r[0])).map(r=>({g:+r[0],c:r[1].trim(),n:r[2].trim()})).filter(x=>x.g&&x.c&&x.n);if(!l.length)return alert("No students found. Columns: Grade, Class, Name");CL=l;ls.s("cl",CL);alert(l.length+" students imported");teach()})}
 function impQ(f){rd(f,t=>{const l=csv(t).filter(r=>!/grade/i.test(r[0])&&r[2]).map(r=>{const o=r.slice(3,7).map(x=>x.trim()).filter(Boolean),A=(r[7]||"").trim();let a=/^[A-D]$/i.test(A)?A.toUpperCase().charCodeAt(0)-65:o.findIndex(x=>x.toLowerCase()==A.toLowerCase());return {g:+r[0]||1,t:topic(r[1]||""),q:r[2].trim(),o,a:a<0?0:a,e:(r[8]||"").trim()}}).filter(x=>x.o.length>1&&x.a<x.o.length);if(!l.length)return alert("No questions found. Columns: Grade, Topic, Question, A, B, C, D, Answer, Explanation");QS=l;ls.s("qs",QS);alert(l.length+" questions imported");teach()})}
 function upL(k,f){const r=new FileReader();r.onload=()=>{SET[k]=r.result;ls.s("set",SET);teach()};r.readAsDataURL(f)}
-function sv(){["school","teacher","principal","pin"].forEach(k=>SET[k]=$("#s_"+k).value||SET[k]);ls.s("set",SET);head();alert("Saved")}
+function sv(){["school","teacher","principal","coordinator","pin"].forEach(k=>SET[k]=$("#s_"+k).value||SET[k]);ls.s("set",SET);head();alert("Saved")}
 function unlock(){if($("#pin").value==SET.pin){TU=true;teach()}else alert("Wrong PIN")}
 function teach(){if(!TU)return app(`<div class=card><h2>Teachers</h2><p>Enter your PIN (default 1234)</p><input id=pin type=password inputmode=numeric> <button onclick="unlock()">Open</button></div>`);
 const gs=[...new Set(CL.map(x=>x.g+"|"+x.c))].sort(),f=window.TF||gs[0]||"",[fg,fc]=f.split("|");
@@ -160,7 +163,7 @@ app(`<div class=card><h2>Class results</h2><div class=row><select id=cs onchange
 <div class=card><h2>🏅 Print certificates for this class</h2><div class=row><select id=ct><option value=auto>Auto: each student's best result</option><option value=champ>Champion of the class only</option></select><button onclick="pc('${f}')">Print</button></div></div>
 <div class=card><h2>Import</h2><p>Class list CSV: <b>Grade, Class, Name</b></p><input type=file accept=".csv,.txt" onchange="impC(this.files[0])"><p>Questions CSV: <b>Grade, Topic, Question, A, B, C, D, Answer, Explanation</b> (Answer = A-D)</p><input type=file accept=".csv,.txt" onchange="impQ(this.files[0])"><p>${QS.length} questions · ${CL.length} students loaded</p></div>
 <div class=card><h2>Settings</h2><div class=row><label>School (EN) <input id=s_school value="${esc(SET.school)}"></label></div>
-<div class=row><label>Teacher <input id=s_teacher value="${esc(SET.teacher)}"></label><label>Principal <input id=s_principal value="${esc(SET.principal)}"></label><label>PIN <input id=s_pin value="${esc(SET.pin)}"></label>
+<div class=row><label>Teacher <input id=s_teacher value="${esc(SET.teacher)}"></label><label>Principal <input id=s_principal value="${esc(SET.principal)}"></label><label>Academic Coordinator <input id=s_coordinator value="${esc(SET.coordinator)}"></label><label>PIN <input id=s_pin value="${esc(SET.pin)}"></label>
 </div>
 <div class=row><label>School logo <input type=file accept="image/*" onchange="upL('sl',this.files[0])"></label><label>Ministry logo <input type=file accept="image/*" onchange="upL('ml',this.files[0])"></label></div>
 <div class=row><button onclick="sv()">Save settings</button><button style="background:var(--coral);color:#fff" onclick="rs()">Reset all results</button></div></div>`)}
